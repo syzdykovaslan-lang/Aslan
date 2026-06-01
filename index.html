@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Добро пожаловать</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="design-tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Экран приветствия -->
+    <section class="screen" id="welcomeScreen" aria-label="Приветствие">
+      <header class="header">
+        <div class="logo" aria-hidden="true">
+          <span class="logo-icon"></span>
+        </div>
+      </header>
+
+      <main class="main">
+        <div class="hero">
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-card hero-card--1"></div>
+            <div class="hero-card hero-card--2"></div>
+            <div class="hero-circle"></div>
+          </div>
+
+          <h1 class="title">Учитесь в удобном темпе</h1>
+          <p class="subtitle">
+            Короткие уроки, практика и прогресс — всё в одном приложении на вашем телефоне.
+          </p>
+        </div>
+
+        <ul class="features" aria-label="Преимущества">
+          <li class="feature">
+            <span class="feature-icon" aria-hidden="true">✓</span>
+            <span>Доступ с любого устройства</span>
+          </li>
+          <li class="feature">
+            <span class="feature-icon" aria-hidden="true">✓</span>
+            <span>Персональный план обучения</span>
+          </li>
+          <li class="feature">
+            <span class="feature-icon" aria-hidden="true">✓</span>
+            <span>Отслеживание результатов</span>
+          </li>
+        </ul>
+      </main>
+
+      <footer class="footer">
+        <button type="button" class="btn-primary" id="startBtn">
+          Начать сейчас
+        </button>
+        <p class="footer-note">
+          Уже есть аккаунт?
+          <button type="button" class="link" id="loginBtn">Войти</button>
+        </p>
+      </footer>
+    </section>
+
+    <!-- Главный экран после старта -->
+    <section class="screen" id="homeScreen" hidden aria-label="Главная">
+      <header class="header header--home">
+        <button type="button" class="btn-ghost" id="backBtn" aria-label="Назад">←</button>
+        <p class="header-title">Главная</p>
+        <span class="header-spacer" aria-hidden="true"></span>
+      </header>
+
+      <main class="main">
+        <div class="greeting">
+          <p class="greeting-label">Добрый день</p>
+          <h1 class="title title--sm">Ваш план на сегодня</h1>
+        </div>
+
+        <article class="progress-card">
+          <div class="progress-card__top">
+            <span class="progress-card__label">Прогресс недели</span>
+            <span class="progress-card__value">3 / 5</span>
+          </div>
+          <div class="progress-bar" role="progressbar" aria-label="Прогресс недели" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar__fill" style="width: 60%"></div>
+          </div>
+        </article>
+
+        <div class="lessons">
+          <h2 class="section-title">Уроки</h2>
+          <ul class="lesson-list">
+            <li class="lesson-card lesson-card--active">
+              <span class="lesson-card__num">01</span>
+              <div class="lesson-card__body">
+                <span class="lesson-card__title">Основы курса</span>
+                <span class="lesson-card__meta">12 мин · В процессе</span>
+              </div>
+            </li>
+            <li class="lesson-card">
+              <span class="lesson-card__num">02</span>
+              <div class="lesson-card__body">
+                <span class="lesson-card__title">Практика</span>
+                <span class="lesson-card__meta">18 мин</span>
+              </div>
+            </li>
+            <li class="lesson-card">
+              <span class="lesson-card__num">03</span>
+              <div class="lesson-card__body">
+                <span class="lesson-card__title">Итоговый тест</span>
+                <span class="lesson-card__meta">10 мин</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </main>
+
+      <nav class="tabbar" aria-label="Навигация">
+        <button type="button" class="tabbar__item tabbar__item--active" aria-current="page">Главная</button>
+        <button type="button" class="tabbar__item">Курс</button>
+        <button type="button" class="tabbar__item">Профиль</button>
+      </nav>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    Действие выполнено успешно
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
